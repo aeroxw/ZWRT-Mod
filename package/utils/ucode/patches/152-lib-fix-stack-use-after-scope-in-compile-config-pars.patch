@@ -13,6 +13,7 @@ Take the string from the array slot instead.
 
 Signed-off-by: Jo-Philipp Wich <jo@mein.io>
 (cherry picked from commit 5c8d6d54473084d92c3216a950f542efa0235b89)
+[this version has no ucv_as_array(), use the cast it stands for]
 ---
  lib.c | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
@@ -29,7 +30,7 @@ index cd87cade..d386ec16 100644
 +				/* short strings are stored inline in the pointer, so take the
 +				 * address of the array slot rather than of the local copy */
 +				uc_vector_push(fields[i].path,
-+					ucv_string_get(ucv_as_array(v)->entries[j]));
++					ucv_string_get(((uc_array_t *)v)->entries[j]));
  			}
  		}
  	}
