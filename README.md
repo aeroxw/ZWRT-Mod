@@ -35,6 +35,14 @@ ZWRT-Mod 是上游 [fxfall/ZWRT](https://github.com/fxfall/ZWRT) `next` 分支�
 
 可以用 GitHub Actions 手动编译全部机型的固件包（选机型、下载产物）：见 [`docs/build-and-packages/github-actions.md`](docs/build-and-packages/github-actions.md)。编出来的包没有实机验证。
 
+### 编译前的安全检查
+
+编译脚本会先用 [`scripts/zwrt-security-check.py`](scripts/zwrt-security-check.py) 检查要装进固件的软件包和内核，对照 Alpine、Debian 的漏洞库和 kernel.org，有没处理的漏洞就停止编译。
+
+- 处理办法：更新软件包，或者补上补丁（补丁里写明 CVE 编号）。确认不受影响的，把理由写进 [`scripts/zwrt-security-exceptions.txt`](scripts/zwrt-security-exceptions.txt)；条目绑定版本号，软件包换版本后要重新确认。
+- 只想看报告、不停止编译：设环境变量 `ZWRT_SECURITY_CHECK=warn`。
+- 漏洞库里查不到的软件包不在检查范围内。
+
 ### 标签与文件
 
 - 标签格式 `vYYYY.MM.DD-HHMM-<10 位提交哈希>`，日期和时分是构建所用提交的北京时间，这样发布页上最新的排在最前。版本号和文件名里不带时分。不带后缀的是 G7615AV5，G100P 用 `-g100p` 后缀，F7005MV3 用 `-f7005mv3` 后缀（机型仓库里都不带后缀）。
@@ -196,7 +204,7 @@ ZWRT-Mod 是上游 [fxfall/ZWRT](https://github.com/fxfall/ZWRT) `next` 分支�
 
 另有 F7005MV3 接运营商华为 XG-PON OLT。
 
-当前版本 `v2026.12.27-3cba3b9270` 只抽查了改动过的部分，结果见[更新日志](changelog/v2026.12.27-3cba3b9270.md)。下面是 `v2026.12.23-facb2be91b` 的完整结果。
+当前版本 `v2026.12.27-68b3ef6949` 只抽查了改动过的部分，结果见[更新日志](changelog/v2026.12.27-68b3ef6949.md)。下面是 `v2026.12.23-facb2be91b` 的完整结果。
 
 ### `v2026.12.23-facb2be91b` 的实测结果
 
