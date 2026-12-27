@@ -1199,7 +1199,7 @@ zte_g100_check_layout() {
 		;;
 	esac
 
-	ZTE_G100_BOARD_DIR="sysupgrade-$(zte_board_name | tr ',' '_')"
+	ZTE_G100_BOARD_DIR="sysupgrade-$(zte_board_name | sed 's/,/_/g')"
 }
 
 # Static checks of the image; nothing is written. Bare FIT/UBI/UBIFS images
