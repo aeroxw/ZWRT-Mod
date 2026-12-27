@@ -137,8 +137,8 @@ def debian_state(info, ours):
         fixed = r.get('fixed_version', '')
         if r.get('status') != 'resolved' or not fixed:
             continue
-        if fixed == '0':
-            if r is sid:
+        if fixed == '0':  # not affected; that holds for the branch the release ships
+            if r is sid or any(key(v)[:2] == ours[:2] for v in r.get('repositories', {}).values()):
                 return ''
             continue
         k = key(fixed)
