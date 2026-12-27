@@ -94,6 +94,25 @@ samba4 CVE-2026-154252 4.24.11 Heimdal KDC, not built
 samba4 CVE-2026-154253 4.24.11 Heimdal KDC with PKINIT, not built
 samba4 CVE-2026-154254 4.24.11 Heimdal KDC, not built
 
+# uboot-tools: only fw_printenv/fw_setenv are packaged, these are bugs of the boot loader itself
+uboot-tools CVE-2025-70290 2025.10 boot loader code (ZFS), not in fw_printenv
+uboot-tools CVE-2025-70291 2025.10 boot loader code (reserved, same Debian bug 1146625 as CVE-2025-70290), not in fw_printenv
+uboot-tools CVE-2025-70292 2025.10 boot loader code (reserved, same Debian bug 1146625 as CVE-2025-70290), not in fw_printenv
+uboot-tools CVE-2025-70293 2025.10 boot loader code (ext4), not in fw_printenv
+uboot-tools CVE-2026-15390 2025.10 boot loader code (IP reassembly), not in fw_printenv
+uboot-tools CVE-2026-158994 2025.10 boot loader code (btrfs), not in fw_printenv
+uboot-tools CVE-2026-158995 2025.10 boot loader code (cramfs), not in fw_printenv
+uboot-tools CVE-2026-158996 2025.10 boot loader code (squashfs), not in fw_printenv
+uboot-tools CVE-2026-29007 2025.10 boot loader code (TCP), not in fw_printenv
+uboot-tools CVE-2026-29008 2025.10 boot loader code (TCP), not in fw_printenv
+uboot-tools CVE-2026-29009 2025.10 boot loader code (NFS), not in fw_printenv
+uboot-tools CVE-2026-71971 2025.10 boot loader code (IP reassembly), not in fw_printenv
+uboot-tools CVE-2026-71972 2025.10 boot loader code (BMP display), not in fw_printenv
+uboot-tools CVE-2026-71973 2025.10 boot loader code (squashfs), not in fw_printenv
+uboot-tools CVE-2026-74220 2025.10 boot loader code (NFS), not in fw_printenv
+uboot-tools CVE-2026-74221 2025.10 boot loader code (NFS), not in fw_printenv
+uboot-tools CVE-2026-74225 2025.10 boot loader code (DHCPv6), not in fw_printenv
+
 util-linux CVE-2026-3184 2.41.6 login(1), build-login=disabled
 util-linux CVE-2026-76642 2.41.6 fixed in 2.41.6
 util-linux CVE-2026-78409 2.41.6 mount(8) of util-linux is not installed
